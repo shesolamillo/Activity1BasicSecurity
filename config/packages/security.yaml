@@ -3,15 +3,36 @@ security:
     password_hashers:
         Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
     # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
+    #providers:
+    #    users_in_memory: { memory: null }
     providers:
-        users_in_memory: { memory: null }
+        users_in_memory:
+            memory:
+                users:
+                    admin:
+                        password: '$2y$13$7ggVJ0yvDT3UDkgcZKKUBuKlTcdwBhvMCFGggGmmgywA1Ji3X9.56'
+                        roles: ['ROLE_ADMIN']
+                    user:
+                        password: '$2y$13$7ggVJ0yvDT3UDkgcZKKUBuKlTcdwBhvMCFGggGmmgywA1Ji3X9.56'
+                        roles: ['ROLE_USER']
+
     firewalls:
         dev:
             pattern: ^/(_(profiler|wdt)|css|images|js)/
             security: false
         main:
             lazy: true
+            http_basic: ~
             provider: users_in_memory
+            
+           # form login:
+               # login_path: app_login
+                #check_path: app_login
+               # default_target_path: app_dashboard
+
+            #logout:
+                #path: app_logout
+                #target: app_login
 
             # activate different ways to authenticate
             # https://symfony.com/doc/current/security.html#the-firewall
@@ -22,8 +43,14 @@ security:
     # Easy way to control access for large sections of your site
     # Note: Only the *first* access control that matches will be used
     access_control:
-        # - { path: ^/admin, roles: ROLE_ADMIN }
-         - { path: ^/dashboard, roles: ROLE_USER }
+         # - { path: ^/admin, roles: ROLE_ADMIN }
+        # - { path: ^/dashboard, roles: ROLE_USER }
+       
+        - { path: ^/dashboard, roles: [ROLE_USER, ROLE_ADMIN] }
+
+
+    role_hierarchy:
+        ROLE_ADMIN:       ROLE_USER
 
 when@test:
     security:

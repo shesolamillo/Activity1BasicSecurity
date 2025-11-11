@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello DashboardController!{% endblock %}
+
+{% block body %}
+
+<h1>Welcome to the Dashboard ✅</h1>
+<p>Hello {{ controller_name }}</p>
+
+{% if is_granted('ROLE_ADMIN') %}
+    <p>You are logged in as Admin. You have full access.</p>
+{% elseif is_granted('ROLE_USER') %}
+    <p>You are logged in as a Regular User. Limited access granted.</p>
+{% endif %}
+
+
+{# <a href="{{ path('app_logout') }}">Logout</a> #}
+{% endblock %}
+
